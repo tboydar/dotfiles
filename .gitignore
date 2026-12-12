@@ -11,3 +11,7 @@ tmp/
 .netrwhist
 _machine_specific.vim
 
+# Local backups and credentials
+*~
+.env
+.env.*

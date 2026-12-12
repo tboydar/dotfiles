@@ -13,25 +13,30 @@
 # LANG included thanks to krive001 on discord
 
 
+import os
+
+API_KEY = os.environ.get("OPENWEATHER_API_KEY")
+if not API_KEY:
+    raise SystemExit(0)
+
 import requests
 
 CITY = "2803138"
-API_KEY = "756edce7e9d4c385ef9499a53492678c"
-UNITS = "Metric"
+UNITS = "metric"
 UNIT_KEY = "C"
-#UNIT_KEY = "F"
 LANG = "en"
-#LANG = "nl"
-#LANG = "hu"
 
-REQ = requests.get("http://api.openweathermap.org/data/2.5/weather?id={}&lang={}&appid={}&units={}".format(CITY, LANG,  API_KEY, UNITS))
 try:
-    # HTTP CODE = OK
-    if REQ.status_code == 200:
-        CURRENT = REQ.json()["weather"][0]["description"].capitalize()
-        TEMP = int(float(REQ.json()["main"]["temp"]))
-        print("{}, {} °{}".format(CURRENT, TEMP, UNIT_KEY))
-    else:
-        print("Error: BAD HTTP STATUS CODE " + str(REQ.status_code))
-except (ValueError, IOError):
-    print("Error: Unable print the data")
+    response = requests.get(
+        "https://api.openweathermap.org/data/2.5/weather",
+        params={"id": CITY, "lang": LANG, "appid": API_KEY, "units": UNITS},
+        timeout=10,
+        allow_redirects=False,
+    )
+    response.raise_for_status()
+    data = response.json()
+    current = data["weather"][0]["description"].capitalize()
+    temp = int(float(data["main"]["temp"]))
+    print("{}, {} °{}".format(current, temp, UNIT_KEY))
+except (requests.RequestException, ValueError, TypeError, IndexError, KeyError):
+    print("Weather unavailable")

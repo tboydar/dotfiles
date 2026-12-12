@@ -85,9 +85,8 @@ base-temperature = 50
 # Threshold temperature to display warning label (in degrees celsius)
 warn-temperature = 70
 
-# GitHub personal token, generate from https://github.com/settings/tokens/new?scopes=notifications&description=Notifier+for+Polybar
-# where select at least `notifications` option
-github-token = 00ed987a6d7efd532c5b4ca0849c2803228d1b5d
+; Optional GitHub notifications. Keep the token outside the repository.
+github-token = ${env:POLYBAR_GITHUB_TOKEN:}
 
 # notify module setting
 notify-click-left = xdotool key control+grave
